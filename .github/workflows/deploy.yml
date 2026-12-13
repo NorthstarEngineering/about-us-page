@@ -28,6 +28,7 @@ jobs:
       - name: Verify website and photos
         run: |
           endpoint="http://${{ vars.S3_BUCKET }}.s3-website.${{ vars.AWS_REGION }}.amazonaws.com"
-          curl --fail --retry 5 --retry-delay 3 "$endpoint/" -o /dev/null
+          for page in index.html about.html menu.html contact.html; do curl --fail --retry 3 "$endpoint/$page" -o /dev/null; done
           for image in assets/brand/pochinki-logo.jpeg assets/products/burgers/ump.jpg assets/products/burgers/m4.jpg assets/products/burgers/akm.jpg assets/products/burgers/pochinki.jpg assets/products/burgers/kar.jpg assets/products/burgers/awm.jpg assets/products/burgers/scar-l.jpg; do curl --fail "$endpoint/$image" -o /dev/null; done
           echo "Website and 8 image assets verified: $endpoint" >> "$GITHUB_STEP_SUMMARY"
+
