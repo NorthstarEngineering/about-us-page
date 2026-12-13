@@ -1,0 +1,18 @@
+name: Deploy static site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: test -f index.html && aws s3 sync . s3://${{ vars.S3_BUCKET }} --exclude '.git/*' --exclude '.github/*' --exclude 'scripts/*' --exclude 'docs/*' --exclude 'infrastructure/*' --exclude 'repo/*' --cache-control 'public,max-age=300'
