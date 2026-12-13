@@ -1,0 +1,26 @@
+name: Terminate Pochinki website
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_bucket:
+        description: Type the exact S3 bucket name to permanently delete the website
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  terminate:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_bucket == 'pochinki-restaurant-109573999710-eu-west-3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Delete the confirmed project bucket
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          DESTROY_CONFIRMATION: ${{ inputs.confirm_bucket }}
+        run: bash scripts/destroy.sh --confirm-destroy
