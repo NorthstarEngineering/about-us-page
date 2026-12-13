@@ -1,19 +1,14 @@
-# Execution report
+# Execution Report
 
 | Task | Status | Evidence |
 |---|---|---|
-| Repository initialization | Complete | `main`, commit 06b9066/7fe89b6 |
-| Stitch frontend integration | Complete | Four static HTML pages preserved |
-| Four pages completed | Complete | Home, About, Menu and Contact return HTTP 200 |
-| Responsive implementation | Present; not independently device-tested | Stitch responsive markup retained |
-| S3 configuration | Complete | Website endpoint responds publicly |
-| GitHub Actions deployment | Complete | Run 49051093464 succeeded |
-| OIDC authentication | Complete | Same successful run assumed role; trust uses immutable GitHub subject |
-| Initial/live deployment | Complete | Four pages plus `assets/` uploaded |
-| Website URL verification | Complete | Workflow curl checks endpoint and all 8 asset URLs; manual checks returned HTTP 200 |
-| Authentic logo/menu source | Complete | MenuEgypt URL downloads verified; sources recorded in manifests |
-| Individual burger photos | Partial | Seven crops from original menu artwork; low resolution, explicitly documented |
-| Team/store/sides photos | Missing | Not available from accessible verified source; Facebook required sign-in |
-| Deploy scripts | Complete | `scripts/deploy.ps1`, `scripts/deploy.sh` |
-| Destroy scripts/workflow | Added; not run | `scripts/destroy.ps1`, `scripts/destroy.sh`, manual workflow; bucket preserved |
-| Documentation and ZIP | Complete | README, docs, manifests, report, `POCHINKI_AUTHENTIC_ASSETS.zip` |
+| Three real logo/team/storefront photos | Complete | User-supplied images optimized as WebP |
+| Burger menu photos | Complete with disclosure | Seven Pexels illustrative images, sources in manifest |
+| Four static HTML pages | Complete | Home/about/menu/contact in repository |
+| Responsive design | Preserved | Supplied Stitch markup retained |
+| Build workflow | Updated | `.github/workflows/deploy.yml`; validates pages and 11 image URLs |
+| Termination workflow | Ready | Manual only; bucket-name confirmation, version-aware cleanup |
+| Existing website teardown | Pending | Dedicated project bucket must be deleted before recreation |
+| New S3 deployment | Pending | Runs on next push after bucket recreation |
+| AWS non-Pochinki workloads | Inspected | No running EC2/RDS; ECS service desired/running 0; unrelated tfstate bucket retained |
+| Photo manifest/report/ZIP | Complete | CSV, JSON, `PHOTO_RESEARCH_REPORT.md`, `POCHINKI_AUTHENTIC_ASSETS.zip` |

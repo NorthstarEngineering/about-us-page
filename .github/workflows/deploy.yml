@@ -1,4 +1,4 @@
-name: Deploy static site
+name: Build and deploy Pochinki static site
 on:
   push:
     branches: [main]
@@ -15,20 +15,29 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Validate pages and local assets
+      - name: Validate static pages and assets
         run: |
+          set -euo pipefail
           for page in index.html about.html menu.html contact.html; do test -s "$page"; done
-          test -s assets/brand/pochinki-logo.jpeg
-          for image in ump m4 akm pochinki kar awm scar-l; do test -s "assets/products/burgers/$image.jpg"; done
+          for asset in assets/brand/pochinki-logo.webp assets/team/team-story.webp assets/restaurant/storefront/branch-front.webp assets/products/sides/fries.webp assets/products/burgers/ump.webp assets/products/burgers/m4.webp assets/products/burgers/akm.webp assets/products/burgers/pochinki.webp assets/products/burgers/kar.webp assets/products/burgers/awm.webp assets/products/burgers/scar-l.webp; do test -s "$asset" || { echo "Missing $asset"; exit 1; }; done
       - name: Deploy pages
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
         run: |
-          for page in index.html about.html menu.html contact.html; do aws s3 cp "$page" "s3://${{ vars.S3_BUCKET }}/$page" --content-type text/html --cache-control 'no-cache'; done
-      - name: Deploy authentic assets
-        run: aws s3 sync assets "s3://${{ vars.S3_BUCKET }}/assets" --cache-control 'public,max-age=31536000,immutable'
-      - name: Verify website and photos
+          set -euo pipefail
+          for page in index.html about.html menu.html contact.html; do aws s3 cp "$page" "s3://$S3_BUCKET/$page" --content-type text/html --cache-control 'no-cache'; done
+      - name: Deploy images and audit files
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+        run: aws s3 sync assets "s3://$S3_BUCKET/assets" --cache-control 'public,max-age=86400' && aws s3 cp asset-manifest.csv "s3://$S3_BUCKET/asset-manifest.csv" --content-type text/csv --cache-control 'public,max-age=300'
+      - name: Verify website pages and image URLs
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
         run: |
-          endpoint="http://${{ vars.S3_BUCKET }}.s3-website.${{ vars.AWS_REGION }}.amazonaws.com"
+          set -euo pipefail
+          endpoint="http://${S3_BUCKET}.s3-website.${AWS_REGION}.amazonaws.com"
           for page in index.html about.html menu.html contact.html; do curl --fail --retry 3 "$endpoint/$page" -o /dev/null; done
-          for image in assets/brand/pochinki-logo.jpeg assets/products/burgers/ump.jpg assets/products/burgers/m4.jpg assets/products/burgers/akm.jpg assets/products/burgers/pochinki.jpg assets/products/burgers/kar.jpg assets/products/burgers/awm.jpg assets/products/burgers/scar-l.jpg; do curl --fail "$endpoint/$image" -o /dev/null; done
-          echo "Website and 8 image assets verified: $endpoint" >> "$GITHUB_STEP_SUMMARY"
-
+          for asset in assets/brand/pochinki-logo.webp assets/team/team-story.webp assets/restaurant/storefront/branch-front.webp assets/products/sides/fries.webp assets/products/burgers/ump.webp assets/products/burgers/m4.webp assets/products/burgers/akm.webp assets/products/burgers/pochinki.webp assets/products/burgers/kar.webp assets/products/burgers/awm.webp assets/products/burgers/scar-l.webp; do curl --fail "$endpoint/$asset" -o /dev/null; done
+          echo "Build and deploy succeeded. Website: $endpoint/" >> "$GITHUB_STEP_SUMMARY"
+          echo 'Verified four HTML routes and 11 image assets.' >> "$GITHUB_STEP_SUMMARY"

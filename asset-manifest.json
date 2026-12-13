@@ -2,82 +2,130 @@
   "restaurant": "Pochinki Burger, Aswan, Egypt",
   "assets": [
     {
-      "filename": "assets/brand/pochinki-logo.jpeg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_logos/pochinki_logo.jpeg",
+      "filename": "assets/brand/pochinki-logo.webp",
+      "original_source_url_or_file": "User-provided: 610842181_122245740488246033_2104558095292249869_n.jpg",
       "product_or_subject": "Pochinki logo",
-      "website_placement": "Header/footer logo",
-      "image_dimensions": "100x100",
-      "verification_status": "Downloaded from user-specified MenuEgypt direct URL"
+      "website_placement": "Header/footer",
+      "dimensions": "1080x1080",
+      "size_bytes": 36846,
+      "verification_status": "Supplied by user; converted to optimized WebP",
+      "sha256": "4e182ca2bb6eac1211bdf141b9633cec8d50e7c1e6c0d10d1bf84c9eea4a667a"
+    },
+    {
+      "filename": "assets/team/team-story.webp",
+      "original_source_url_or_file": "User-provided: 707866926_122265088214246033_6799451747366840611_n.jpg",
+      "product_or_subject": "Restaurant staff group",
+      "website_placement": "About/team story",
+      "dimensions": "1350x1800",
+      "size_bytes": 465550,
+      "verification_status": "Supplied by user; team in Pochinki shirts at branch; optimized WebP",
+      "sha256": "bb2217f98c47361a2c46f6f20a7d5be5697007c0dc896faaf5c51fd282a524df"
+    },
+    {
+      "filename": "assets/restaurant/storefront/branch-front.webp",
+      "original_source_url_or_file": "User-provided: 759179820_1699133407869958_3155999930204099186_n.jpg",
+      "product_or_subject": "Aswan branch storefront and signage",
+      "website_placement": "Home and About",
+      "dimensions": "1800x1013",
+      "size_bytes": 419768,
+      "verification_status": "Supplied by user; Pochinki signage visible; optimized WebP",
+      "sha256": "dd58e26339b774cdd29044a9906196c3164117cfd01c5f9ca84c1fd440629d3e"
+    },
+    {
+      "filename": "assets/products/burgers/pochinki.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/27049620/",
+      "product_or_subject": "POCHINKI",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "1100x733",
+      "size_bytes": 49354,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "e0cf8bf4aad92f4c7fa8261313ec6ac5f4e1cc2cc81ae12bddb114712ab3c758"
+    },
+    {
+      "filename": "assets/products/burgers/m4.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/34407492/",
+      "product_or_subject": "M4",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "783x1100",
+      "size_bytes": 50860,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "b593e6759ef7874e7c9dd3752dcc4e1adbd071930452fbc1b1608888852030cb"
+    },
+    {
+      "filename": "assets/products/burgers/akm.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/6896381/",
+      "product_or_subject": "AKM",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "1100x733",
+      "size_bytes": 64018,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "b62ac9549549d43ef0f869d8ceaa7b51d5c463910742ab8f0f49c695543b30f2"
+    },
+    {
+      "filename": "assets/products/burgers/ump.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/16962442/",
+      "product_or_subject": "UMP",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "733x1100",
+      "size_bytes": 54264,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "26bb19258ae1aa6b04bd138eef3020cd8861caea48dc9610c333aa407a810099"
+    },
+    {
+      "filename": "assets/products/burgers/kar.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/9207056/",
+      "product_or_subject": "KAR",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "880x1100",
+      "size_bytes": 240298,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "516bb5026fcf92ecfcf8e0f95fd62c2f8d6cd9708ccf906048ec198e92bd06ea"
+    },
+    {
+      "filename": "assets/products/burgers/awm.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/7962694/",
+      "product_or_subject": "AWM",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "733x1100",
+      "size_bytes": 57450,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "1fca18cce48cda37f6be76266f5c82d034c7e264fc28c449a704a6a342705bb0"
+    },
+    {
+      "filename": "assets/products/burgers/scar-l.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/14071122/",
+      "product_or_subject": "SCAR-L",
+      "website_placement": "Menu product image; menu products are illustrative, not photographs of Pochinki food",
+      "dimensions": "619x1100",
+      "size_bytes": 57112,
+      "verification_status": "Pexels free stock photo; representative look selected to match menu description; not an actual Pochinki meal",
+      "sha256": "cf48e6f10c345e1439ea02d1391f385b504d46d17d12c0b716b59e589479ccd5"
+    },
+    {
+      "filename": "assets/products/sides/fries.webp",
+      "original_source_url_or_file": "https://www.pexels.com/photo/a-close-up-shot-of-burger-and-fries-14071122/",
+      "product_or_subject": "Burger and fries serving suggestion",
+      "website_placement": "Menu extras",
+      "dimensions": "619x1100",
+      "size_bytes": 57112,
+      "verification_status": "Pexels free stock photo; illustrative and not Pochinki prepared food",
+      "sha256": "cf48e6f10c345e1439ea02d1391f385b504d46d17d12c0b716b59e589479ccd5"
     },
     {
       "filename": "assets/reference/pochinki-menu-original.jpeg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "Original Aswan listing menu collage",
-      "website_placement": "Source reference",
-      "image_dimensions": "650x757",
-      "verification_status": "Downloaded from user-specified MenuEgypt URL; 650x757"
-    },
-    {
-      "filename": "assets/products/burgers/ump.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "UMP",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "90x83",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/m4.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "M4",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "105x86",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/akm.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "AKM",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "109x84",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/pochinki.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "POCHINKI",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "95x89",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/kar.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "KAR",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "111x92",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/awm.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "AWM",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "112x93",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
-    },
-    {
-      "filename": "assets/products/burgers/scar-l.jpg",
-      "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "SCAR-L",
-      "website_placement": "Menu and homepage featured food",
-      "image_dimensions": "156x110",
-      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
+      "original_source_url_or_file": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
+      "product_or_subject": "Original Aswan Pochinki menu artwork",
+      "website_placement": "Reference",
+      "dimensions": "650x757",
+      "size_bytes": 41485,
+      "verification_status": "Downloaded source; retained for product names/context",
+      "sha256": "a86c3e70f6d83b04aa0d47625b3f8975e254b7a4120f47cab7a88e03c1b3b50a"
     }
   ],
-  "missing": [
-    "Individual high resolution originals for the seven burgers",
-    "Authentic storefront/interior/team/kitchen photographs",
-    "Authentic fries/sauces/sides/promotions photography"
-  ],
-  "facebook_access": "Official page required Facebook sign-in; not accessed/downloaded"
+  "source_notes": [
+    "All seven menu product photos and fries imagery are illustrative Pexels stock photos, not exact photos of Pochinki menu items.",
+    "Three brand/location/team images were provided directly by the user.",
+    "The original MenuEgypt menu artwork is retained as the Aswan menu reference.",
+    "No AI-generated food imagery is used."
+  ]
 }
