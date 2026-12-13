@@ -15,13 +15,13 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Validate site
+      - name: Validate pages
+        run: for page in index.html about.html menu.html contact.html; do test -s "$page"; done
+      - name: Deploy HTML pages
         run: |
-          for page in index.html about.html menu.html contact.html; do test -s "$page" || exit 1; done
-      - name: Upload pages
-        run: |
-          for page in index.html about.html menu.html contact.html; do aws s3 cp "$page" "s3://${{ vars.S3_BUCKET }}/$page" --content-type text/html --cache-control 'no-cache'; done
-      - name: Verify website
-        run: |
-          curl --fail --retry 5 --retry-delay 3 "http://${{ vars.S3_BUCKET }}.s3-website-${{ vars.AWS_REGION }}.amazonaws.com/" -o /dev/null
-          echo 'Deployment endpoint responded successfully.' >> "$GITHUB_STEP_SUMMARY"
+          for page in index.html about.html menu.html contact.html; do
+            aws s3 cp "$page" "s3://${{ vars.S3_BUCKET }}/$page" --content-type text/html --cache-control 'no-cache'
+          done
+      - name: Verify public endpoint
+        run: curl --fail --retry 5 --retry-delay 3 "http://${{ vars.S3_BUCKET }}.s3-website-${{ vars.AWS_REGION }}.amazonaws.com/" -o /dev/null
+      - run: echo 'S3 website endpoint returned HTTP 200.' >> "$GITHUB_STEP_SUMMARY"
