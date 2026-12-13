@@ -15,14 +15,19 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Validate pages
-        run: for page in index.html about.html menu.html contact.html; do test -s "$page"; done
-      - name: Deploy HTML pages
+      - name: Validate pages and local assets
         run: |
-          for page in index.html about.html menu.html contact.html; do
-            aws s3 cp "$page" "s3://${{ vars.S3_BUCKET }}/$page" --content-type text/html --cache-control 'no-cache'
-          done
-      - name: Verify public endpoint
-        run: curl --fail --retry 5 --retry-delay 3 "http://${{ vars.S3_BUCKET }}.s3-website.${{ vars.AWS_REGION }}.amazonaws.com/" -o /dev/null
-      - run: echo 'S3 website endpoint returned HTTP 200.' >> "$GITHUB_STEP_SUMMARY"
-
+          for page in index.html about.html menu.html contact.html; do test -s "$page"; done
+          test -s assets/brand/pochinki-logo.jpeg
+          for image in ump m4 akm pochinki kar awm scar-l; do test -s "assets/products/burgers/$image.jpg"; done
+      - name: Deploy pages
+        run: |
+          for page in index.html about.html menu.html contact.html; do aws s3 cp "$page" "s3://${{ vars.S3_BUCKET }}/$page" --content-type text/html --cache-control 'no-cache'; done
+      - name: Deploy authentic assets
+        run: aws s3 sync assets "s3://${{ vars.S3_BUCKET }}/assets" --cache-control 'public,max-age=31536000,immutable'
+      - name: Verify website and photos
+        run: |
+          endpoint="http://${{ vars.S3_BUCKET }}.s3-website.${{ vars.AWS_REGION }}.amazonaws.com"
+          curl --fail --retry 5 --retry-delay 3 "$endpoint/" -o /dev/null
+          for image in assets/brand/pochinki-logo.jpeg assets/products/burgers/ump.jpg assets/products/burgers/m4.jpg assets/products/burgers/akm.jpg assets/products/burgers/pochinki.jpg assets/products/burgers/kar.jpg assets/products/burgers/awm.jpg assets/products/burgers/scar-l.jpg; do curl --fail "$endpoint/$image" -o /dev/null; done
+          echo "Website and 8 image assets verified: $endpoint" >> "$GITHUB_STEP_SUMMARY"
