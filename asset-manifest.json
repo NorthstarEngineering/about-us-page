@@ -1,95 +1,83 @@
 {
   "restaurant": "Pochinki Burger, Aswan, Egypt",
-  "sources": [
-    {
-      "url": "https://www.menuegypt.com/restaurants_logos/pochinki_logo.jpeg",
-      "purpose": "logo",
-      "verified": "downloaded; user-provided direct URL"
-    },
-    {
-      "url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "purpose": "original menu collage and product photo crops",
-      "verified": "downloaded; menu identifies seven requested burger products"
-    }
-  ],
   "assets": [
     {
       "filename": "assets/brand/pochinki-logo.jpeg",
       "original_source_url": "https://www.menuegypt.com/restaurants_logos/pochinki_logo.jpeg",
       "product_or_subject": "Pochinki logo",
-      "website_placement": "site header",
+      "website_placement": "Header/footer logo",
       "image_dimensions": "100x100",
-      "verification_status": "Downloaded from user-provided MenuEgypt URL; Aswan listing source"
+      "verification_status": "Downloaded from user-specified MenuEgypt direct URL"
     },
     {
       "filename": "assets/reference/pochinki-menu-original.jpeg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
-      "product_or_subject": "Original menu collage",
-      "website_placement": "source reference",
+      "product_or_subject": "Original Aswan listing menu collage",
+      "website_placement": "Source reference",
       "image_dimensions": "650x757",
-      "verification_status": "Downloaded original; source has seven labeled burger photos"
+      "verification_status": "Downloaded from user-specified MenuEgypt URL; 650x757"
     },
     {
       "filename": "assets/products/burgers/ump.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "UMP",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "109x97",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "90x83",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/m4.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "M4",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "113x100",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "105x86",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/akm.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "AKM",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "127x97",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "109x84",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/pochinki.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "POCHINKI",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "119x103",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "95x89",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/kar.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "KAR",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "118x107",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "111x92",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/awm.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "AWM",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "121x104",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "112x93",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     },
     {
       "filename": "assets/products/burgers/scar-l.jpg",
       "original_source_url": "https://www.menuegypt.com/restaurants_menus/pochinki_menu_1.jpeg",
       "product_or_subject": "SCAR-L",
-      "website_placement": "menu product card and homepage featured items",
-      "image_dimensions": "186x149",
-      "verification_status": "Crop from original MenuEgypt Aswan menu; authentic menu photo, low resolution"
+      "website_placement": "Menu and homepage featured food",
+      "image_dimensions": "156x110",
+      "verification_status": "Authentic crop from listed menu artwork; source photo is small and menu watermark retained where overlapping"
     }
   ],
   "missing": [
-    "team photographs",
-    "storefront/interior photographs",
-    "individual source-resolution burger photographs",
-    "fries/sauces/sides/promotional meal photographs"
-  ]
+    "Individual high resolution originals for the seven burgers",
+    "Authentic storefront/interior/team/kitchen photographs",
+    "Authentic fries/sauces/sides/promotions photography"
+  ],
+  "facebook_access": "Official page required Facebook sign-in; not accessed/downloaded"
 }
